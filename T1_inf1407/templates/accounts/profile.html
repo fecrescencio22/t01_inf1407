@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Perfil — Petit URL{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Meu Perfil</h2>
+    <div class="card">
+        <div class="card-body">
+            <p><strong>Usuário:</strong> {{ user.username }}</p>
+            <p><strong>E-mail:</strong> {{ user.email }}</p>
+            <p><strong>Membro desde:</strong> {{ user.date_joined|date:"d/m/Y" }}</p>
+            {% if user.is_staff %}
+                <p><span class="badge badge-admin">Administrador</span></p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="actions">
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Ir para Dashboard</a>
+    </div>
+</div>
+{% endblock %}

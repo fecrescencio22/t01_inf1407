@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Petit URL — Encurte seus links{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Encurte seus links com estilo</h1>
+        <p class="hero-subtitle">
+            Crie links curtos, personalizados e acompanhe quantas pessoas os acessam.
+            Simples, rápido e gratuito.
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary">Criar conta grátis</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-secondary">Já tenho conta</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">&#128279;</div>
+            <h3>Links curtos</h3>
+            <p>Transforme URLs longas em links limpos e fáceis de compartilhar.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#9999;</div>
+            <h3>Códigos personalizados</h3>
+            <p>Escolha o código do seu link ou deixe o sistema gerar um automaticamente.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128202;</div>
+            <h3>Estatísticas</h3>
+            <p>Acompanhe quantas vezes cada link foi acessado em tempo real.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

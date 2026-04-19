@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Petit URL{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="nav-brand">Petit URL</a>
+            <ul class="nav-links">
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                    {% if user.is_staff %}
+                        <li><a href="{% url 'admin_panel' %}">Painel Admin</a></li>
+                    {% endif %}
+                    <li><a href="{% url 'accounts:profile' %}">{{ user.username }}</a></li>
+                    <li>
+                        <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-logout">Sair</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'accounts:login' %}">Entrar</a></li>
+                    <li><a href="{% url 'accounts:register' %}" class="btn-primary-nav">Cadastrar</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <div class="message message-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>Petit URL &mdash; Encurtador de links desenvolvido em Python + Django</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — Petit URL{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2>Meus Links</h2>
+        <a href="{% url 'url_create' %}" class="btn btn-primary">+ Novo Link</a>
+    </div>
+
+    {% if urls %}
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>URL Original</th>
+                        <th>Acessos</th>
+                        <th>Criado em</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for url in urls %}
+                    <tr>
+                        <td>
+                            <a href="/{{ url.short_code }}/" target="_blank" class="short-link">
+                                /{{ url.short_code }}/
+                            </a>
+                        </td>
+                        <td class="url-cell">
+                            <span title="{{ url.original_url }}">
+                                {{ url.original_url|truncatechars:60 }}
+                            </span>
+                        </td>
+                        <td class="access-count">{{ url.access_count }}</td>
+                        <td>{{ url.created_at|date:"d/m/Y" }}</td>
+                        <td class="actions-cell">
+                            <a href="{% url 'url_detail' url.pk %}" class="btn btn-sm btn-secondary">Ver</a>
+                            <a href="{% url 'url_edit' url.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                            <a href="{% url 'url_delete' url.pk %}" class="btn btn-sm btn-danger">Excluir</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Você ainda não tem links criados.</p>
+            <a href="{% url 'url_create' %}" class="btn btn-primary">Criar primeiro link</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

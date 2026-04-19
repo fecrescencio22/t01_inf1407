@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastro — Petit URL{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="form-title">Criar conta</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small class="field-help">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-full">Criar conta</button>
+    </form>
+    <p class="form-footer">
+        Já tem conta? <a href="{% url 'accounts:login' %}">Entrar</a>
+    </p>
+</div>
+{% endblock %}
