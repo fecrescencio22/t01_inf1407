@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do Link — Petit URL{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2>Detalhes do Link</h2>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Voltar</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Link curto</span>
+                    <a href="/{{ url.short_code }}/" target="_blank" class="stat-value short-link">
+                        /{{ url.short_code }}/
+                    </a>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total de acessos</span>
+                    <span class="stat-value stat-highlight">{{ url.access_count }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Criado em</span>
+                    <span class="stat-value">{{ url.created_at|date:"d/m/Y H:i" }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Última edição</span>
+                    <span class="stat-value">{{ url.updated_at|date:"d/m/Y H:i" }}</span>
+                </div>
+                <div class="stat-item stat-full">
+                    <span class="stat-label">URL original</span>
+                    <a href="{{ url.original_url }}" target="_blank" class="stat-value url-break">{{ url.original_url }}</a>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Proprietário</span>
+                    <span class="stat-value">{{ url.owner.username }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'url_edit' url.pk %}" class="btn btn-warning">Editar</a>
+        <a href="{% url 'url_delete' url.pk %}" class="btn btn-danger">Excluir</a>
+    </div>
+</div>
+{% endblock %}

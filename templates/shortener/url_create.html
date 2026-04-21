@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Novo Link — Petit URL{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="form-title">Criar novo link curto</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small class="field-help">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        {% endfor %}
+        <small class="field-help">Deixe o código em branco para gerar automaticamente.</small>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Criar Link</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

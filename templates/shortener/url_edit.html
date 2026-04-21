@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Link — Petit URL{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="form-title">Editar link</h2>
+    <div class="info-box">
+        <p><strong>Código curto:</strong> /{{ url.short_code }}/ <small>(não pode ser alterado)</small></p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

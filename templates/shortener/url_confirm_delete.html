@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir Link — Petit URL{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="form-title">Confirmar exclusão</h2>
+    <div class="warning-box">
+        <p>Tem certeza que deseja excluir o link abaixo? Esta ação não pode ser desfeita.</p>
+        <ul class="detail-list">
+            <li><strong>Código:</strong> /{{ url.short_code }}/</li>
+            <li><strong>URL:</strong> {{ url.original_url|truncatechars:80 }}</li>
+            <li><strong>Acessos:</strong> {{ url.access_count }}</li>
+        </ul>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Sim, excluir</button>
+            {% if admin_delete %}
+                <a href="{% url 'admin_panel' %}" class="btn btn-secondary">Cancelar</a>
+            {% else %}
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancelar</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}
